@@ -7,4 +7,4 @@ Initial checklist:
 
 Recommended sequential construction of the database:
 
-  1. Create database manually, and make sure the database name, server details, and credentials provided in file ´config.cf´ are correct.
+  1. Create database manually, and make sure the database name, server details, and credentials provided in file `config.cf` are correct.
