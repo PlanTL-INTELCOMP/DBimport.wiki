@@ -17,7 +17,7 @@ The folowing actions can be taken sequentially, or one by one.
 ```
 >> importS2.py --importPapers
 ```
-4. Import citation data. All links between papers given by citations are stored in the table, using the database `paperID` value as the identifiers for the paper nodes.
+4. Import citation data. All links between papers given by citations are stored in table `citations`, using the database `paperID` value as the identifiers for the paper nodes.
 ```
 >> importS2.py --importCitations
 ```
