@@ -1,0 +1,9 @@
+Initial checklist:
+
+  * Make sure you have downloaded original gzip files from Semantic Scholar
+  * If you are importing the whole database, it is usually a good idea to pay attention to the server capabilities (I found it difficult to build the database in a moderate amount of time with less than 96 GB RAM), and to the server configuration file (you have some hints about the important variables in the dbManager repository)
+  * Copy config.cf.default into config.cf, and update the necessary sections of the file
+  * Regarding the use of multiple CPUs, the code is prepared to do so by using Python multiprocessing variable. However, I found the behavior a bit unstable. Use it with precaution, and discard it if your threads seem to stop database creation progress. You can track progress status activating the verbose options of several routines.
+
+Recommended sequential construction of the database:
+
