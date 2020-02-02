@@ -10,4 +10,4 @@ Recommended sequential construction of the database:
   1. Create database manually, and make sure the database name, server details, and credentials provided in file `config.cf` are correct.
   2. Drop all tables and create database schema. The schema can be modified manually at the end of file `S2manager.py`. Note that only autoincremental indexes are created initially. This is convenient to speed up the database creation process. After data has been imported, you can create indexes and foreign keys taking into consideration the queries that you expect to carry out.
 
-'  >> python importS2.py --resetDB
+  >> python importS2.py --resetDB
