@@ -6,10 +6,18 @@ Initial checklist:
   * Regarding the use of multiple CPUs, the code is prepared to do so by using Python multiprocessing variable. However, I found the behavior a bit unstable. Use it with precaution, and discard it if your threads seem to stop database creation progress. You can track progress status activating the verbose options of several routines.
 
 Recommended sequential construction of the database:
+The folowing actions can be taken sequentially, or one by one.
 
   1. Create database manually, and make sure the database name, server details, and credentials provided in file `config.cf` are correct.
   2. Drop all tables and create database schema. The schema can be modified manually at the end of file `S2manager.py`. Note that only autoincremental indexes are created initially. This is convenient to speed up the database creation process. After data has been imported, you can create indexes and foreign keys taking into consideration the queries that you expect to carry out.
 ```
 >> importS2.py --resetDB
 ```
-
+  3. Import paper data. This will go through all files, and insert all paper information in table `S2papers`. During import, each paper will be assigned a unique identifier (autoincremental `paperID` field). Unique venues, journals, and fields of study are also learned, and unique lists are saved in tables `S2journals`, `S2venues`, and `S2fields`. Note that fields of study are also included as part of the metadata saved in table `S2papers`, but the journal and venue information are not stored to save some disk space.
+```
+>> importS2.py --importPapers
+```
+4. Import citation data. All links between papers given by citations are stored in the table, using the database `paperID` value as the identifiers for the paper nodes.
+```
+>> importS2.py --importCitations
+```
