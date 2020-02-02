@@ -21,3 +21,7 @@ The folowing actions can be taken sequentially, or one by one.
 ```
 >> importS2.py --importCitations
 ```
+5. Import volume, journal and Field of Study data. This fills in tables `paperField`, `paperVenue` and `paperJournal`. These tables consist of pairs of paper ids vs field/venue/journal id, and the values refer to the autoincremental IDs generated during step 3 (--importPapers).
+```
+>> importS2.py --importFields
+```
