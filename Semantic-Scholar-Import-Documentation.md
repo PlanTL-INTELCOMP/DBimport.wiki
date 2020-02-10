@@ -15,13 +15,13 @@ The folowing actions can be taken sequentially, or one by one.
 ```
   3. Import paper data. This will go through all files, and insert all paper information in table `S2papers`. During import, each paper will be assigned a unique identifier (autoincremental `paperID` field). Unique venues, journals, and fields of study are also learned, and unique lists are saved in tables `S2journals`, `S2venues`, and `S2fields`. Note that fields of study are also included as part of the metadata saved in table `S2papers`, but the journal and venue information are not stored to save some disk space.
 ```
->> importS2.py --importPapers
+>> python importS2.py --importPapers
 ```
 4. Import citation data. All links between papers given by citations are stored in table `citations`, using the database `paperID` value as the identifiers for the paper nodes.
 ```
->> importS2.py --importCitations
+>> python importS2.py --importCitations
 ```
 5. Import volume, journal and Field of Study data. This fills in tables `paperField`, `paperVenue` and `paperJournal`. These tables consist of pairs of paper ids vs field/venue/journal id, and the values refer to the autoincremental IDs generated during step 3 (--importPapers).
 ```
->> importS2.py --importFields
+>> python importS2.py --importFields
 ```
