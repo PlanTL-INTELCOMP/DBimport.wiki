@@ -20,5 +20,5 @@ The folowing actions can be taken sequentially, or one by one.
 
   3. Import project data. This will go through all files, and insert all project information in table `FISprojects`. During import, each project will be assigned a unique identifier (autoincremental `projectID` field). 
 ```
->> python importS2.py --importDAta
+>> python importS2.py --importData
 ```
