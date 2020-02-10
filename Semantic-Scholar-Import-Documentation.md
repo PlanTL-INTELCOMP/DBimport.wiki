@@ -11,7 +11,7 @@ The folowing actions can be taken sequentially, or one by one.
   1. Create database manually, and make sure the database name, server details, and credentials provided in file `config.cf` are correct.
   2. Drop all tables and create database schema. The schema can be modified manually at the end of file `S2manager.py`. Note that only autoincremental indexes are created initially. This is convenient to speed up the database creation process. After data has been imported, you can create indexes and foreign keys taking into consideration the queries that you expect to carry out.
 ```
->> importS2.py --resetDB
+>> python importS2.py --resetDB
 ```
   3. Import paper data. This will go through all files, and insert all paper information in table `S2papers`. During import, each paper will be assigned a unique identifier (autoincremental `paperID` field). Unique venues, journals, and fields of study are also learned, and unique lists are saved in tables `S2journals`, `S2venues`, and `S2fields`. Note that fields of study are also included as part of the metadata saved in table `S2papers`, but the journal and venue information are not stored to save some disk space.
 ```
